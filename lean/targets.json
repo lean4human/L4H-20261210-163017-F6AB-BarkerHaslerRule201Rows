@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-163017-F6AB-BarkerHaslerRule201Rows",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove all five conjectured identities for these sequences.\n\n1. Hasler's closed form for A267681 holds for every $n\\in\\mathbb N$, where $\\mathbf{1}_{n>0}$ is one for $n>0$ and zero for $n=0$, and $\\max(n-1,0)$ is the natural-number predecessor exponent.\n$$a_n=2\\cdot4^n-\\bigl(2(n\\bmod 2)+5\\mathbf{1}_{n>0}\\bigr)2^{\\max(n-1,0)}-1.$$\n\n2. Barker's recurrence for A267681 holds for every natural number $n>4$.\n$$a_n=5a_{n-1}-20a_{n-3}+16a_{n-4}.$$\n\n3. Barker's ordinary generating function for A267681 is\n$$A(x)=\\frac{1-5x+21x^2+14x^3-40x^4}{(1-x)(1-2x)(1+2x)(1-4x)}.$$\n\n4. Barker's recurrence for A267680 holds for every natural number $n>4$.\n$$b_n=101b_{n-1}-10100b_{n-3}+10000b_{n-4}.$$\n\n5. Barker's ordinary generating function for A267680 is\n$$B(x)=\\frac{1-101x+10101x^2+89910x^3-101000x^4}{(1-x)(1-10x)(1+10x)(1-100x)}.$$",
+          "title": "Barker's and Hasler's conjectures for the rows of Rule 201",
+          "value": "These identities give explicit descriptions of both numerical readings of the rows of the Rule 201 cellular automaton through closed forms, linear recurrences and rational generating functions."
+        },
+        "zh": {
+          "statement": "证明关于这两个数列的下列五条猜想恒等式。\n\n1. Hasler 关于 A267681 的闭式对每个 $n\\in\\mathbb N$ 成立。其中 $\\mathbf{1}_{n>0}$ 在 $n>0$ 时为一，在 $n=0$ 时为零，指数 $\\max(n-1,0)$ 表示自然数的截断减法。\n$$a_n=2\\cdot4^n-\\bigl(2(n\\bmod 2)+5\\mathbf{1}_{n>0}\\bigr)2^{\\max(n-1,0)}-1.$$\n\n2. Barker 关于 A267681 的递推关系对每个自然数 $n>4$ 成立。\n$$a_n=5a_{n-1}-20a_{n-3}+16a_{n-4}.$$\n\n3. Barker 关于 A267681 的普通生成函数为\n$$A(x)=\\frac{1-5x+21x^2+14x^3-40x^4}{(1-x)(1-2x)(1+2x)(1-4x)}.$$\n\n4. Barker 关于 A267680 的递推关系对每个自然数 $n>4$ 成立。\n$$b_n=101b_{n-1}-10100b_{n-3}+10000b_{n-4}.$$\n\n5. Barker 关于 A267680 的普通生成函数为\n$$B(x)=\\frac{1-101x+10101x^2+89910x^3-101000x^4}{(1-x)(1-10x)(1+10x)(1-100x)}.$$",
+          "title": "Barker 和 Hasler 关于 201 号规则元胞自动机各行的猜想",
+          "value": "这些恒等式通过闭式、线性递推关系与有理生成函数，刻画 201 号规则元胞自动机各行的两种数值表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker",
+          "M. F. Hasler"
+        ],
+        "locator": "A267681, FORMULA, Colin Barker's two conjectures (19 January 2016) and M. F. Hasler's closed-form conjecture (28 July 2018). OFFSET, COMMENTS and MATHEMATICA specify the index and row window. A267680, FORMULA, recurrence attributed to Colin Barker (19 January 2016) and generating function attributed to Colin Barker (20 April 2019), as quoted in the Trureturing problem archive, Problem.",
+        "path": "README.md",
+        "prior_credit": "Colin Barker proposed the two A267681 formulas in 2016 and the A267680 recurrence and generating function in 2016 and 2019, respectively. M. F. Hasler proposed the A267681 closed form in 2018. The cited fixed Trureturing theorem proves the entire five-part claim for the automaton with all cells updated synchronously.",
+        "revision": "faeafb62392247f854e6504621253f9864c0f838",
+        "sha256": "39ffbdd42236b75f549eacbffa87a4a2ed7d8b7a47ef5fbf2fd41f4c5e63fe9d"
+      },
+      "state": "preparing",
+      "target_digest": "5dec2a7d77b3e185ec66e07a6b1830df4dc50bba109f79ea65be4aec632eabac"
+    }
+  }
 }
