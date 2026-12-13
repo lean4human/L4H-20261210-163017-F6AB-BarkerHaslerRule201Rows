@@ -31,9 +31,9 @@
         ],
         "locator": "FORMULA, the two conjectures by Colin Barker dated January 19, 2016 and the closed form conjectured by M. F. Hasler on July 28, 2018. OFFSET, COMMENTS and MATHEMATICA give the indexing and row window. FORMULA, two conjectures credited to Colin Barker and dated January 19, 2016 and April 20, 2019. The block gives the recurrence for indices greater than four and the rational ordinary generating function.",
         "path": "README.md",
-        "prior_credit": "Colin Barker proposed the two A267681 formulas in 2016 and the A267680 recurrence and generating function in 2016 and 2019, respectively. M. F. Hasler proposed the A267681 closed form in 2018. The cited fixed Trureturing theorem proves the entire five-part claim for the automaton with all cells updated synchronously.",
-        "revision": "87ab420e0c9ccfea09e3986e3580a6d41b36aa95",
-        "sha256": "7685e2bd01d3f6f59f41a8e74bfe2c5cfcf06e309c346f8d094db2009dbcf9f2"
+        "prior_credit": "Colin Barker posed the two A267681 conjectures on January 19, 2016. M. F. Hasler posed the A267681 closed form on July 28, 2018. The A267680 FORMULA block credits Colin Barker for its recurrence and generating function, listing January 19, 2016 and April 20, 2019 together. The cited fixed Trureturing theorem proves the five claims for synchronous cell updates.",
+        "revision": "ccfbd248db66e22dd8eb8c6b1d649430f79192b5",
+        "sha256": "7fab21625704335e6a600e898cf33c5ebd17dd942e018848a155b19fda020bc6"
       },
       "state": "preparing",
       "target_digest": "5dec2a7d77b3e185ec66e07a6b1830df4dc50bba109f79ea65be4aec632eabac"
