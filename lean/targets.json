@@ -24,6 +24,30 @@
           "value": "这些恒等式通过闭式、线性递推关系与有理生成函数，刻画 201 号规则元胞自动机各行的两种数值表示。"
         }
       },
+      "review": {
+        "boundary_cases": "A267681 的原闭式在 n=0 时，负一次幂所乘的系数为零。冻结版用自然数截断减法仍给出 a₀=1。两条递推从 n=5 才适用，在 n=4 的残差分别为 −40 与 −101000，恰为清分母后两个分子的四次项。",
+        "correspondence": {
+          "conclusion": "Target.lean 第 19–31 行合取一条全自然数闭式、两条 n>4 的整数递推及两条整数系数形式幂级数等式。五条等式的序列、各系数的符号和两处分母因子逐项对应原件。分母常数项均为 1，故清分母保留普通生成函数等式。",
+          "correspondence": "五个英文命题及 Lean 合取项各取一段连续原始字节。中文第 52–53、55–56、58–59、61–62、64–65 行逐条与英文对应。指定 KaTeX 0.19.1 渲染两版各 6 个陈列式和 18 个行内式。陈列式输出逐项相符，行内式的渲染结果相符，其中时刻与格点的行内式随语序互换。",
+          "definitions": "冻结 README 第 28–32、69–73 行与 Target.lean 第 5–17 行一致。Nat.testBit 按从最低位起的 4l+2c+r 取位。cell 的三个实参都来自上一时刻。range (2 * n + 1) 中的 j 为 0 至 2n，对应格点 n−j。底 2 读数是 A267681，底 10 读数是 A267680。",
+          "hypotheses": "初始行只有原点开启，全体整数格点使用同一局部规则同步更新。原件 MATHEMATICA 先调用 CellularAutomaton，再取中央行段。A267681 第 160 行 COMMENTS 记录 Hasler 对窗口更新措辞的疑问。固定档案 Problem 第 31–34 行及 issue #11102 的 Reading 第 1–5 点给出按整格演化、截取读数的解释。 https://github.com/the-omega-institute/trureturing/blob/5c944556f920f3b2806b458e82866ad0544e7b5b/Problems/oeis-a267681-rule201-barker-hasler.md#problem https://github.com/the-omega-institute/trureturing/issues/11102",
+          "reviewer": "site-review-YiySQKb_r7C630SXq_7ZS8Opjfv4G0cDFhdqNSyhjIQ",
+          "scope": "审核覆盖同版管理详情中的原题、历史注记、已知解答和档案旁证，并按固定文件静态核对 Lean 声明。固定解答的五个定义及整个合取与冻结目标在统一声明名称与排版空白后相同。解答正文位于第 80–254 行。 https://github.com/the-omega-institute/trureturing/blob/5c944556f920f3b2806b458e82866ad0544e7b5b/D5/S3/StatisticalMechanics/CellularAutomata/Rule201Rows.lean#L80-L254",
+          "source_statement": "A267681 第 30 版 FORMULA 第 181–193 行给出 Barker 的递推、生成函数及 Hasler 的闭式。A267680 第 21 版 FORMULA 第 178–187 行给出 Barker 的另外两条猜想。冻结 README 英文第 7–20 行、中文第 52–65 行按同一顺序列出五条命题。 https://oeis.org/A267681/internal https://oeis.org/A267680/internal"
+        },
+        "dependencies": "规则的 000 邻域输出 1，故第一行的窗口外背景发生变化。对奇偶中心逐一检查局部邻域可归纳得，从第一行起，位置 ±1 为 0，绝对值至少为 2 的位置为 1，中心仅偶数行开启。扣除等比和中的零位后，正下标行值由 1、dⁿ、(−d)ⁿ、d²ⁿ 四种指数模式组成，其中 d 为读数底数。递推与首五项共同确定两个清分母后的分子。",
+        "domains": "时刻和序列下标取含零的自然数，格点取整数，状态为 0 或 1。窗口值先在自然数中求和，两条递推和闭式作为整数等式比较。两条生成函数在整数系数形式幂级数环中比较所有非负次数的系数。",
+        "evidence": {
+          "audit_sha256": "e117384976c87a7454d8497f4b6bf3302f51b1a56ee5454e57822679acddc200",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f6785b8ac296f5f4b604cd297f1dcb2266cadfbe6d15cc892e09671d94eb617"
+        },
+        "nonvacuity": "从同步更新独立算得前六行的窗口为 1、000、10101、1100011、111010111、11110001111。精确整数复算覆盖第 0 至 64 行，匹配两份原件的全部 25 个与 15 个列出项。第 5 至 64 项的递推残差和清分母后的系数均为零。",
+        "preparer": "site-publication-ccfbd248db66e22dd8eb8c6b1d649430f79192b5",
+        "reviewer": "site-review-YiySQKb_r7C630SXq_7ZS8Opjfv4G0cDFhdqNSyhjIQ",
+        "source_sha256": "7fab21625704335e6a600e898cf33c5ebd17dd942e018848a155b19fda020bc6",
+        "target_digest": "5dec2a7d77b3e185ec66e07a6b1830df4dc50bba109f79ea65be4aec632eabac"
+      },
       "source": {
         "authors": [
           "Colin Barker",
@@ -35,7 +59,7 @@
         "revision": "ccfbd248db66e22dd8eb8c6b1d649430f79192b5",
         "sha256": "7fab21625704335e6a600e898cf33c5ebd17dd942e018848a155b19fda020bc6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5dec2a7d77b3e185ec66e07a6b1830df4dc50bba109f79ea65be4aec632eabac"
     }
   }
