@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时两项指示量都是零，原式的 2 的负一次幂所乘因子消失。冻结版把它写成 2 的零次幂，所得 a₀ 同为 1。",
+      "clause": "a267681-hasler-closed-form",
+      "conclusion": "两版题面与 Lean 的首项均为 2·4ⁿ，扣去奇偶项的两倍与正下标指示项的五倍之和乘以前驱次幂，最后减 1。",
+      "definitions": "Lean 的 decimalRepresentation 是以底 2 读行窗口得到的整数值在等式中的嵌入。n % 2 表示奇下标指示量，if 0 < n then 1 else 0 表示正下标指示量。",
+      "dependencies": "正下标时全 1 窗口的底 2 和为 2·4ⁿ−1。位置 ±1 的两项合为 5·2^(n−1)，奇数行的中心再减去 2ⁿ，正好得到两个修正项。",
+      "hypotheses": "使用原点单种子、整数线上同步演化及固定的中央 2n+1 位窗口。闭式对 n 的奇偶和正性均无额外前提。",
+      "nonvacuity": "同步演化第 1 行的窗口 000 给出 a₁=0，第 2 行窗口 10101 给出 a₂=21。闭式在奇数下标和正偶数下标各给出相同的例值。",
+      "quantifiers": "外层全称量词遍历所有自然数。A267681 的 OFFSET 为 0,3，第一个分量决定起点为零，闭式包含第零项。",
+      "scope_and_credit": "A267681.html 第 193 行是 M. F. Hasler 在 2018 年 7 月 28 日提出的底 2 数值闭式。该独立条目位于 Barker 递推与生成函数的 End 标记之后。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=4 时残差为 471−5·99+20·0−16·1=−40。把严格下界放宽到 n≥4 会改变这一命题的真假。",
+      "clause": "a267681-barker-recurrence",
+      "conclusion": "原件和目标的滞后 1、3、4 系数分别为 5、−20、16，滞后 2 的系数为零。对应的递推残差为 aₙ−5aₙ₋₁+20aₙ₋₃−16aₙ₋₄。",
+      "definitions": "aₙ 是 A267681 的底 2 行读数。Lean 左侧的整数类型把整个等式的算术置于整数中，负系数可按原式作用。",
+      "dependencies": "正下标的底 2 行值由指数底数 1、2、−2、4 的四个模式组成。每个底数都满足特征多项式 t⁴−5t³+20t−16 为零。",
+      "hypotheses": "具体行由单种子的 Rule 201 同步演化确定。n≥5 时三个滞后下标 n−1、n−3、n−4 均为正，可以使用正下标行值的统一表示。",
+      "nonvacuity": "首个适用下标 n=5 的右边为 5·471−20·21+16·0=1935，与同步演化的底 2 窗口读数相符。",
+      "quantifiers": "英语及中文的自然数 n>4 与 Lean 的 4 < n 前件等价。最早受递推约束的项是 a₅。",
+      "scope_and_credit": "A267681.html 第 184 行为底 2 行值的递推，第 181 行将包含该式与生成函数的整个块归于 Colin Barker，日期为 2016 年 1 月 19 日。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常数项为 a₀=1，四次项为 −40。五次及以后才由 n>4 的递推推出系数为零，保留了原式的四次项。",
+      "clause": "a267681-barker-generating-function",
+      "conclusion": "分母是 (1−X)(1−2X)(1+2X)(1−4X)。与 A 相乘后所得分子的零至四次系数依次为 1、−5、21、14、−40。",
+      "definitions": "PowerSeries.mk 按 n 指定 Xⁿ 的系数为底 2 行读数 aₙ 在整数中的像，因此得到普通生成函数 A。",
+      "dependencies": "展开分母得 1−5X+20X³−16X⁴。系数卷积使用首五项给出零至四次项，次数从五起的系数正是底 2 递推的残差。",
+      "hypotheses": "分母四个因子的常数项均为 1，故分母在整数系数形式幂级数环里可逆。乘以它得到与有理表达式等价的等式。",
+      "nonvacuity": "用 a₀=1、a₂=21、a₃=99 计算乘积的三次系数，得到 99−5·21+20·1=14，与所列分子一致。",
+      "quantifiers": "整个形式幂级数等式等价于每个自然数次数上的系数相等。零次系数取自从零起算的 a₀。",
+      "scope_and_credit": "A267681.html 第 187 行的 G.f. 指底 2 读数的普通生成函数。该式位于第 181–190 行的 Barker 猜想块，块首日期为 2016 年 1 月 19 日。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=4 时残差为 111010111−101·1100011+10100·0−10000·1=−101000，所以第 4 项须沿用原件的严格下界。",
+      "clause": "a267680-barker-recurrence",
+      "conclusion": "底 10 整数读数满足滞后 1、3、4 系数为 101、−10100、10000 的等式，目标逐项保留符号和下标。",
+      "definitions": "Lean 的 binaryRepresentation 调用 windowValue 10，即按十进制位权读取同一串 0 与 1。冻结题面用 bₙ 区分这一读数。",
+      "dependencies": "正下标底 10 行值由指数底数 1、10、−10、100 的模式组成。这些底数均为 t⁴−101t³+10100t−10000 的零点。",
+      "hypotheses": "中央窗口由整条整数线同时更新后取得，递推中所用的三个过去项沿用同一读数约定。n≥5 使 n−4 至少为 1。",
+      "nonvacuity": "n=5 时右侧为 101·111010111−10100·10101+10000·0=11110001111，与第五时刻窗口的底 10 读数相符。",
+      "quantifiers": "前件 4 < n 与两版题面及原文 for n>4 相同，量化的是全部自然数下标中从 5 起的部分。",
+      "scope_and_credit": "A267680.html 第 181 行给出底 10 递推。第 178 行将本式与生成函数一起归于 Colin Barker，并对整个 FORMULA 块合列 2016 年 1 月 19 日和 2019 年 4 月 20 日。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零次系数直接取 b₀=1。四次项 −101000 来自 n=4 的非零递推残差，五次及以后的系数由递推消去。",
+      "clause": "a267680-barker-generating-function",
+      "conclusion": "分子从常数项到四次项依次是 1、−101、10101、89910、−101000，所乘分母逐因子为 (1−X)(1−10X)(1+10X)(1−100X)。",
+      "definitions": "B 的 Xⁿ 系数是第 n 行窗口的底 10 读数 bₙ。PowerSeries.mk 将这些读数逐项作为整数系数。",
+      "dependencies": "分母展开为 1−101X+10100X³−10000X⁴。乘积卷积由 b₀ 至 b₄ 决定低次项，其余次数使用底 10 递推。",
+      "hypotheses": "分母四因子常数项均为 1，其乘积在整数系数形式幂级数环中为单位。Lean 的清分母陈述覆盖原来的有理普通生成函数。",
+      "nonvacuity": "三次系数由 b₃−101b₂+10100b₀ 算得 1100011−101·10101+10100·1=89910，与原分子相符。",
+      "quantifiers": "PowerSeries 等式要求底 10 数列的生成函数与分母的乘积在每个非负次数上具有所列分子的系数。",
+      "scope_and_credit": "A267680.html 第 184 行给出底 10 普通生成函数。第 178 行将本式与递推一起归于 Colin Barker，并对整个 FORMULA 块合列 2016 年 1 月 19 日和 2019 年 4 月 20 日。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f6785b8ac296f5f4b604cd297f1dcb2266cadfbe6d15cc892e09671d94eb617",
+  "repository": "lean4human/L4H-20261210-163017-F6AB-BarkerHaslerRule201Rows",
+  "reviewer_operation": "site-review-YiySQKb_r7C630SXq_7ZS8Opjfv4G0cDFhdqNSyhjIQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定原件均以零为首下标。A267681.html 第 181–190 行的 FORMULA 块载 Barker 于 2016 年 1 月 19 日的两条猜想，第 193 行另载 Hasler 于 2018 年 7 月 28 日的闭式。第 208 行 AUTHOR 给出的 2016 年是 Price 的条目年份。管理详情 /content/references/0 的 origin 以 sourceYear=2016 登记来源年份并保留两位提出者，具体日期见英文 locator 和中文 translations/zh/locator。 https://oeis.org/A267681/internal\n\nA267680.html 第 178–187 行的 FORMULA 块首为 “Conjectures from _Colin Barker_, Jan 19 2016 and Apr 20 2019: (Start)”。第 181、184 行给出递推和生成函数。/content/targetRegistration/priorCredit 及冻结 README 第 40 行按块首合列日期，两版引用定位也以此块为定位单位。第 202 行 AUTHOR 将条目署给 Robert Price。前两条文献引用标为 original-conjecture。 https://oeis.org/A267680/internal\n\n管理详情 /content/references/2 的 open-as-of 坐标限于 A267681 第 30 版在 2025 年 2 月 16 日仍用猜想标签的记录。固定档案 Motivation 第 36–42 行和该 HTML 第 145、181–193、211 行可核对。EXTENSIONS 第 211 行具体记载 2022 年 6 月 13 日撤下缺乏依据的 Barker 猜想正确性断言。 https://github.com/the-omega-institute/trureturing/blob/5c944556f920f3b2806b458e82866ad0544e7b5b/Problems/oeis-a267681-rule201-barker-hasler.md#motivation\n\n管理详情 /content/references/3 将第 80–254 行的 D5.S3.StatisticalMechanics.CellularAutomata.Rule201Rows.result 标为 prior-solution。该文件第 42–78 行定义同一同步自动机、同一两种读数及同一五重合取。正文分别用行不变量、窗口求和、递推和系数比较证明五项。核对以固定文本和数学推导为依据。 https://github.com/the-omega-institute/trureturing/blob/5c944556f920f3b2806b458e82866ad0544e7b5b/D5/S3/StatisticalMechanics/CellularAutomata/Rule201Rows.lean#L80-L254\n\n管理详情 /content/references/4 的档案 Problem 第 13–34 行转引五式并指向 issue #11102 的 Reading，作为同步演化、严格递推边界和清分母约定的旁证。本条未设置专用 role。原件 MATHEMATICA 第 190 行（A267680）、第 196 行（A267681）展示先演化后截取的读数路径。按此路径同步复算，复现了原件列出的全部 40 项。 https://github.com/the-omega-institute/trureturing/blob/5c944556f920f3b2806b458e82866ad0544e7b5b/Problems/oeis-a267681-rule201-barker-hasler.md#problem https://github.com/the-omega-institute/trureturing/issues/11102",
+  "source_digest": "7fab21625704335e6a600e898cf33c5ebd17dd942e018848a155b19fda020bc6",
+  "target_id": "proposition"
+}
