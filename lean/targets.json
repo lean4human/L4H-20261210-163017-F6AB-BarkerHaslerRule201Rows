@@ -29,11 +29,11 @@
           "Colin Barker",
           "M. F. Hasler"
         ],
-        "locator": "A267681, FORMULA, Colin Barker's two conjectures (19 January 2016) and M. F. Hasler's closed-form conjecture (28 July 2018). OFFSET, COMMENTS and MATHEMATICA specify the index and row window. A267680, FORMULA, recurrence attributed to Colin Barker (19 January 2016) and generating function attributed to Colin Barker (20 April 2019), as quoted in the Trureturing problem archive, Problem.",
+        "locator": "FORMULA, the two conjectures by Colin Barker dated January 19, 2016 and the closed form conjectured by M. F. Hasler on July 28, 2018. OFFSET, COMMENTS and MATHEMATICA give the indexing and row window. FORMULA, two conjectures credited to Colin Barker and dated January 19, 2016 and April 20, 2019. The block gives the recurrence for indices greater than four and the rational ordinary generating function.",
         "path": "README.md",
         "prior_credit": "Colin Barker proposed the two A267681 formulas in 2016 and the A267680 recurrence and generating function in 2016 and 2019, respectively. M. F. Hasler proposed the A267681 closed form in 2018. The cited fixed Trureturing theorem proves the entire five-part claim for the automaton with all cells updated synchronously.",
-        "revision": "faeafb62392247f854e6504621253f9864c0f838",
-        "sha256": "39ffbdd42236b75f549eacbffa87a4a2ed7d8b7a47ef5fbf2fd41f4c5e63fe9d"
+        "revision": "87ab420e0c9ccfea09e3986e3580a6d41b36aa95",
+        "sha256": "7685e2bd01d3f6f59f41a8e74bfe2c5cfcf06e309c346f8d094db2009dbcf9f2"
       },
       "state": "preparing",
       "target_digest": "5dec2a7d77b3e185ec66e07a6b1830df4dc50bba109f79ea65be4aec632eabac"
